@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snip — URL shortener by Asad Shaikh</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script>
+<script defer src="app.js"></script>
+<header><strong><i>✂</i> snip</strong><a href="https://github.com/Kingo9/URL_SHORTNER">View source ↗</a></header>
+<main>
+<svg viewBox="0 0 260 105" aria-hidden="true">
+<g fill="none" stroke="#212225" stroke-width="3">
+<path d="M2 62Q25 38 58 59M202 51Q234 34 258 59" stroke-dasharray="5 5"/>
+<g transform="rotate(-21 130 53)">
+<rect x="42" y="24" width="112" height="57" rx="28" fill="#b59afa"/>
+<rect x="60" y="42" width="76" height="21" rx="11" fill="#fffbee"/>
+<rect x="106" y="24" width="112" height="57" rx="28" fill="#ff744a"/>
+<rect x="124" y="42" width="76" height="21" rx="11" fill="#fffbee"/>
+<path d="M95 24H126A28 28 0 0 1 154 52H136A10 10 0 0 0 126 42H95" fill="#b59afa"/>
+</g><path d="M68 29l-6-15m17 10 3-16M58 36l-14-6M185 79l9 14m-19-7 1 16m17-31 16 5"/></g></svg>
+<h1>Long link,<br>short <em>story.</em></h1>
+<p>Turn a long URL into a link you can share.</p>
+<form>
+<div><label for="url">Destination URL</label><button type="button" id="sample">Try an example ↙</button></div>
+<div class="row"><input id="url" type="url" placeholder="https://example.com/…" maxlength="2048" required autocomplete="off"><button id="submit">Snip it →</button></div>
+<small>Demo accepts HTTPS links to example.com and <a href="https://asad-portfolio-ecru-two.vercel.app/">Asad’s portfolio</a>. Links can disappear on restart. Use public URLs only.</small>
+<div id="result" hidden><a id="link" target="_blank" rel="noreferrer"></a><button type="button" id="copy">Copy link</button></div>
+<output aria-live="polite"></output>
+</form>
+</main>
+<footer>Built by Asad Shaikh <span>Java 21 · Spring Boot</span></footer>
+</html>

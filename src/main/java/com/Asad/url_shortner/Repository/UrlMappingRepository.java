@@ -9,5 +9,6 @@ public interface UrlMappingRepository extends JpaRepository<UrlMapping, Long> {
 
 
 
-    Optional<UrlMapping> findByShortCode(String shortcode);
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    Optional<UrlMapping> findByShortcode(String shortcode);
 }

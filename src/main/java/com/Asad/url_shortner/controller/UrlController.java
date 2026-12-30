@@ -13,6 +13,8 @@ import java.net.URI;
 @RestController
 public class UrlController {
 
+    @org.springframework.beans.factory.annotation.Value("${app.origin}")
+    private String origin;
     private final UrlShortnerService urlShortnerService;
 
     public UrlController(UrlShortnerService urlShortnerService) {
@@ -20,25 +22,26 @@ public class UrlController {
         this.urlShortnerService = urlShortnerService;
     }
 
+    @CrossOrigin(origins = "${FRONTEND_ORIGIN:http://localhost:8080}")
     @PostMapping("api/v1/url/shorten")
     public ResponseEntity<ShortenUrlResponse> shortenUrl(@Valid @RequestBody ShortenUrlRequest request) {
 
         String shortcode = urlShortnerService.shortenUrl(request.url());
 
-        String fullShortUrl = "https://localhost:8080/" + shortcode;
+        String fullShortUrl = origin + "/" + shortcode;
 
         ShortenUrlResponse response = new ShortenUrlResponse(fullShortUrl);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @GetMapping("/{shortcode}")
+    @GetMapping("/{shortcode:[a-zA-Z0-9]+}")
     public ResponseEntity<Void> redirect(@PathVariable String shortcode) {
 
         String originalUrl = urlShortnerService.getOgUrlAndIncrementClicks(shortcode);
 
 
-        return ResponseEntity.status(HttpStatus.FOUND).location(URI.create(originalUrl)).build();
+        return ResponseEntity.status(HttpStatus.FOUND).header("Referrer-Policy", "no-referrer").location(URI.create(URI.create(originalUrl).toASCIIString())).build();
     }
 
 }
