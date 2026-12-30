@@ -40,9 +40,9 @@ form.onsubmit = async event => {
     if (new URL(shortUrl).origin !== origin) throw new Error();
     link.href = link.textContent = shortUrl;
     result.hidden = false;
-    statusLine.textContent = 'Your link is ready.';
+    statusLine.textContent = 'Your temporary link is ready.';
   } catch {
-    statusLine.textContent = 'Couldn’t reach the demo. Try again in a minute.';
+    statusLine.textContent = 'Couldn’t reach the demo. Wait a minute and select Snip it to retry.';
   } finally {
     submit.disabled = field.disabled = sample.disabled = false;
   }
